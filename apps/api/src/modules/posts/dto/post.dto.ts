@@ -17,8 +17,8 @@ import {
   Min,
 } from 'class-validator'
 
-// Hanya URL hasil POST /uploads/post-image yang diterima; URL luar (atau javascript:) ditolak.
-export const UPLOAD_URL = /^\/uploads\/[0-9a-f]{32}\.(jpg|png|webp)$/
+// Hanya URL hasil POST /uploads/post-image (lokal `/uploads/...` atau S3 `https://...`) yang diterima; URL luar tetap ditolak oleh UploadsService.exists.
+export const UPLOAD_URL = /^(\/uploads\/|https?:\/\/[^\s/]+\/([^\s]*\/)?)[0-9a-f]{32}\.(jpg|png|webp)$/
 
 export class UpdatePostDto {
   @IsOptional()

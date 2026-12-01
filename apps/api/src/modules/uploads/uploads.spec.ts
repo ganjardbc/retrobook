@@ -29,6 +29,61 @@ const WEBP = Buffer.concat([
 ])
 const EXE = Buffer.concat([Buffer.from('MZ'), Buffer.alloc(100)])
 
+import { HeadObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { ConfigService } from '@nestjs/config'
+import type { Env } from '../../config/env.validation'
+import { UploadsService } from './uploads.service'
+
+describe('UploadsService (S3 & batas 5 MB)', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  function makeS3Service(overrides: Partial<Env> = {}) {
+    const values: Record<string, unknown> = {
+      UPLOAD_STORAGE: 's3',
+      UPLOAD_DIR: 'uploads',
+      S3_BUCKET: 'my-bucket',
+      S3_REGION: 'ap-southeast-1',
+      S3_ACCESS_KEY_ID: 'test-key',
+      S3_SECRET_ACCESS_KEY: 'test-secret',
+      S3_KEY_PREFIX: 'uploads',
+      S3_FORCE_PATH_STYLE: false,
+      ...overrides,
+    }
+    const config = { get: (key: string) => values[key] } as unknown as ConfigService<Env, true>
+    return new UploadsService(config)
+  }
+
+  it('mengunggah ke S3 dan memverifikasi exists via HeadObjectCommand', async () => {
+    const sendSpy = jest.spyOn(S3Client.prototype, 'send').mockResolvedValue({} as never)
+    const svc = makeS3Service()
+
+    const url = await svc.saveImage({ buffer: PNG })
+    expect(url).toMatch(
+      /^https:\/\/my-bucket\.s3\.ap-southeast-1\.amazonaws\.com\/uploads\/[0-9a-f]{32}\.png$/,
+    )
+    expect(sendSpy).toHaveBeenCalledTimes(1)
+    expect(sendSpy.mock.calls[0]?.[0]).toBeInstanceOf(PutObjectCommand)
+
+    expect(await svc.exists(url)).toBe(true)
+    expect(sendSpy).toHaveBeenCalledTimes(2)
+    expect(sendSpy.mock.calls[1]?.[0]).toBeInstanceOf(HeadObjectCommand)
+
+    expect(await svc.exists('https://evil.com/uploads/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png')).toBe(
+      false,
+    )
+    expect(await svc.exists('/uploads/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png')).toBe(false)
+    expect(sendSpy).toHaveBeenCalledTimes(2)
+  })
+
+  it('menolak berkas > 5 MB di saveImage secara langsung', async () => {
+    const svc = makeS3Service({ UPLOAD_STORAGE: 'local' })
+    const tooBig = Buffer.concat([PNG, Buffer.alloc(MAX_IMAGE_BYTES)])
+    await expect(svc.saveImage({ buffer: tooBig })).rejects.toMatchObject({ status: 413 })
+  })
+})
+
 describe('detectImageExt', () => {
   it('mengenali dari isi', () => {
     expect(detectImageExt(JPEG)).toBe('jpg')

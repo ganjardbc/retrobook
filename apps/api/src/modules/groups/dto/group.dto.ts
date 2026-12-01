@@ -1,5 +1,6 @@
 import { GroupPrivacy } from '@prisma/client'
 import { IsEnum, IsOptional, IsString, Matches, MaxLength } from 'class-validator'
+import { UPLOAD_URL } from '../../posts/dto/post.dto'
 
 export class CreateGroupDto {
   @IsString()
@@ -38,6 +39,6 @@ export class CreateGroupPostDto {
   content!: string
 
   @IsOptional()
-  @Matches(/^\/uploads\/[0-9a-f]{32}\.(jpg|png|webp)$/)
+  @Matches(UPLOAD_URL, { message: 'imageUrl must come from an upload' })
   imageUrl?: string | null
 }

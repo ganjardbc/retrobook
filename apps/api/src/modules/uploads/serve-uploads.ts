@@ -1,9 +1,11 @@
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { UploadsService } from './uploads.service'
 
-/** Sajikan /uploads sebagai berkas statis (tanpa listing direktori, tanpa sniffing tipe). */
+/** Sajikan /uploads sebagai berkas statis saat UPLOAD_STORAGE=local (tanpa listing direktori, tanpa sniffing tipe). */
 export function serveUploads(app: NestExpressApplication): void {
-  app.useStaticAssets(app.get(UploadsService).dir, {
+  const uploads = app.get(UploadsService)
+  if (uploads.storage !== 'local') return
+  app.useStaticAssets(uploads.dir, {
     prefix: '/uploads',
     index: false,
     dotfiles: 'deny',

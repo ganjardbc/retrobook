@@ -11,6 +11,8 @@
     "admin:create": "dotenv -e ../../.env -- node scripts/create-admin.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
+    "@fesbuk/shared": "workspace:^",
     "@nestjs/common": "^11",
     "@nestjs/config": "^4",
     "@nestjs/core": "^11",
@@ -19,7 +21,6 @@
     "@nestjs/platform-socket.io": "^11",
     "@nestjs/websockets": "^11",
     "@prisma/client": "^6.19",
-    "@fesbuk/shared": "workspace:^",
     "argon2": "^0.45.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
