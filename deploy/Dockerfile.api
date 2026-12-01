@@ -7,7 +7,7 @@ WORKDIR /app
 FROM base AS build
 COPY . .
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @retrobook/db exec prisma generate && pnpm --filter @retrobook/shared build && pnpm --filter @retrobook/api build
+RUN pnpm --filter @fesbuk/db exec prisma generate && pnpm --filter @fesbuk/shared build && pnpm --filter @fesbuk/api build
 
 FROM build AS runtime
 ENV NODE_ENV=production

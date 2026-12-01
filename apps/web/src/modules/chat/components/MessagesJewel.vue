@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Conversation } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Conversation } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { ref, watch } from 'vue'
 import Avatar from '@/components/Avatar.vue'
 import Jewel from '@/components/Jewel.vue'

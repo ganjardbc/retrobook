@@ -1,4 +1,4 @@
-import type { FriendsPage, Paged, Post, Profile, ProfilePhoto } from '@retrobook/shared'
+import type { FriendsPage, Paged, Post, Profile, ProfilePhoto } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const usersApi = {

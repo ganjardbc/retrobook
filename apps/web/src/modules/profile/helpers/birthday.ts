@@ -1,4 +1,4 @@
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 
 /** "Born on August 30, 1995 (19 years old)" dari tanggal YYYY-MM-DD. Tanggal diperlakukan sebagai tanggal kalender, bukan zona waktu. */
 export function formatBirthday(iso: string, now: Date = new Date()): string {

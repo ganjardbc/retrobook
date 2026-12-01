@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getLocale, LOCALE_NAMES, setLocale, t, type Locale } from '@retrobook/shared/i18n'
+import { getLocale, LOCALE_NAMES, setLocale, t, type Locale } from '@fesbuk/shared/i18n'
 
 // Urutan tampil di footer: Bahasa Indonesia, English.
 const ORDER: Locale[] = ['id', 'en']

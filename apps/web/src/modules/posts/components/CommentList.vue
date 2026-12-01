@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Comment } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Comment } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'

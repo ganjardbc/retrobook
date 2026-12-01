@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import Button from '@/components/Button.vue'
 import PageCard from '@/components/PageCard.vue'
 import AuthLayout from '@/modules/auth/components/AuthLayout.vue'

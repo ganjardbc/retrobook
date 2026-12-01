@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { APP_NAME } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import { APP_NAME } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import { RouterLink } from 'vue-router'
 </script>

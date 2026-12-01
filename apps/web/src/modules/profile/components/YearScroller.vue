@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 // PRF-05: panel tahun di kanan timeline; memilih tahun menampilkan post tahun itu, "Recent" kembali ke semua.
 defineProps<{ years: number[]; selected: number | null }>()

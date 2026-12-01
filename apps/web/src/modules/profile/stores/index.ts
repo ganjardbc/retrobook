@@ -1,5 +1,5 @@
-import type { Profile, ProfilePhoto, Relationship, UserSummary } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Profile, ProfilePhoto, Relationship, UserSummary } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { ApiRequestError } from '@/plugins/http'

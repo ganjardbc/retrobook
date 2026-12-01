@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { getLocale, LOCALE_NAMES, setLocale, t, type Locale } from '@retrobook/shared/i18n'
+import { getLocale, LOCALE_NAMES, setLocale, t, type Locale } from '@fesbuk/shared/i18n'
 
 // Hanya dua bahasa: tombol menukar ke bahasa lainnya.
 const next = computed<Locale>(() => (getLocale() === 'id' ? 'en' : 'id'))

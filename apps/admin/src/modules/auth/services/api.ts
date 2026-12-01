@@ -1,5 +1,5 @@
-import type { AuthSession } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { AuthSession } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 export type Admin = AuthSession['user']

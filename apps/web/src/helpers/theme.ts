@@ -1,4 +1,4 @@
-import { THEMES, type Theme } from '@retrobook/shared'
+import { THEMES, type Theme } from '@fesbuk/shared'
 
 const KEY = 'rb.theme'
 export const DEFAULT_THEME: Theme = '2015'

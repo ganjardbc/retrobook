@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t, type MessageKey } from '@retrobook/shared/i18n'
+import { t, type MessageKey } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'

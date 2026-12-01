@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t, intlLocale } from '@retrobook/shared/i18n'
+import { t, intlLocale } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import LoadingRows from '@/components/LoadingRows.vue'

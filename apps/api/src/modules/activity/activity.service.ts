@@ -1,4 +1,4 @@
-import type { FriendActivity } from '@retrobook/shared'
+import type { FriendActivity } from '@fesbuk/shared'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '../../prisma/prisma.service'
 import { VisibilityService } from '../visibility/visibility.service'

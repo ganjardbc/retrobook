@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { t, type MessageKey } from '@retrobook/shared/i18n'
+import { t, type MessageKey } from '@fesbuk/shared/i18n'
 import { computed, reactive, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { ApiRequestError } from '@/plugins/http'

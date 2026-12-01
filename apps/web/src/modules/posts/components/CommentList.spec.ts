@@ -1,4 +1,4 @@
-import type { Comment } from '@retrobook/shared'
+import type { Comment } from '@fesbuk/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

@@ -1,22 +1,22 @@
 {
-  "name": "retrobook",
+  "name": "fesbuk",
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter @retrobook/api --filter @retrobook/web --filter @retrobook/admin dev",
-    "dev:api": "pnpm --filter @retrobook/api dev",
-    "dev:admin": "pnpm --filter @retrobook/admin dev",
-    "dev:web": "pnpm --filter @retrobook/web dev",
+    "dev": "pnpm -r --parallel --filter @fesbuk/api --filter @fesbuk/web --filter @fesbuk/admin dev",
+    "dev:api": "pnpm --filter @fesbuk/api dev",
+    "dev:admin": "pnpm --filter @fesbuk/admin dev",
+    "dev:web": "pnpm --filter @fesbuk/web dev",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "build": "pnpm -r build",
-    "test:e2e": "pnpm --filter @retrobook/db migrate:test && pnpm --filter @retrobook/api exec dotenv -e ../../.env -- sh -c 'DATABASE_URL=$TEST_DATABASE_URL pnpm --dir ../.. exec playwright test --config playwright.config.ts'",
+    "test:e2e": "pnpm --filter @fesbuk/db migrate:test && pnpm --filter @fesbuk/api exec dotenv -e ../../.env -- sh -c 'DATABASE_URL=$TEST_DATABASE_URL pnpm --dir ../.. exec playwright test --config playwright.config.ts'",
     "perf:read": "node scripts/perf-read.mjs"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 

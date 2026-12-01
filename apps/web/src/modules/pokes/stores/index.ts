@@ -1,4 +1,4 @@
-import type { PokeItem } from '@retrobook/shared'
+import type { PokeItem } from '@fesbuk/shared'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { pokesApi } from '@/modules/pokes/services/api'

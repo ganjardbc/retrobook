@@ -54,7 +54,7 @@ export class AdminBotsService {
         async (tx) => {
           const user = await tx.user.create({
             data: {
-              email: `${dto.username.toLowerCase()}@bots.retrobook.invalid`,
+              email: `${dto.username.toLowerCase()}@bots.fesbuk.invalid`,
               username: dto.username,
               displayName: dto.displayName,
               passwordHash,

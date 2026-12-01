@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Prisma, ReportTargetType } from '@prisma/client'
-import type { ReportReceipt } from '@retrobook/shared'
+import type { ReportReceipt } from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { PrismaService } from '../../prisma/prisma.service'
 import { VisibilityService } from '../visibility/visibility.service'

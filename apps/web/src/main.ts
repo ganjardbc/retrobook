@@ -1,5 +1,5 @@
-import { APP_NAME } from '@retrobook/shared'
-import '@retrobook/shared/tokens.css'
+import { APP_NAME } from '@fesbuk/shared'
+import '@fesbuk/shared/tokens.css'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import { setHttpHooks } from '@/plugins/http'

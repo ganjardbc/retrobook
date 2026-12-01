@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Post, YearInReview } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Post, YearInReview } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import LoadingRows from '@/components/LoadingRows.vue'
 import PageCard from '@/components/PageCard.vue'

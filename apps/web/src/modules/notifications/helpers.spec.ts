@@ -1,4 +1,4 @@
-import type { AppNotification } from '@retrobook/shared'
+import type { AppNotification } from '@fesbuk/shared'
 import { describe, expect, it } from 'vitest'
 import { notificationTarget } from './helpers'
 

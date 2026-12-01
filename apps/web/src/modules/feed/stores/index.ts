@@ -1,4 +1,4 @@
-import type { FeedSort } from '@retrobook/shared'
+import type { FeedSort } from '@fesbuk/shared'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { postsApi } from '@/modules/posts/services/api'

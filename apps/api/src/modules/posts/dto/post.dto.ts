@@ -1,5 +1,5 @@
 import { Privacy } from '@prisma/client'
-import { FEED_SORTS, POST_FEELINGS, type FeedSort } from '@retrobook/shared'
+import { FEED_SORTS, POST_FEELINGS, type FeedSort } from '@fesbuk/shared'
 import { Type } from 'class-transformer'
 import {
   ArrayMaxSize,

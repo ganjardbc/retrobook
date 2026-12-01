@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { REPORT_REASONS, type ReportReason, type ReportTargetType } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import { REPORT_REASONS, type ReportReason, type ReportTargetType } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import Button from '@/components/Button.vue'
 import { ApiRequestError } from '@/plugins/http'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import { RouterLink } from 'vue-router'
 import AppFooter from '@/components/AppFooter.vue'
 import WordMark from '@/components/WordMark.vue'
@@ -8,7 +8,7 @@ import WordMark from '@/components/WordMark.vue'
 <template>
   <div class="privacy-page">
     <header class="privacy-page__bar">
-      <RouterLink to="/" aria-label="Retrobook home"><WordMark /></RouterLink>
+      <RouterLink to="/" aria-label="Fesbuk home"><WordMark /></RouterLink>
     </header>
     <main class="privacy-page__content">
       <h1>{{ t('privacy.title') }}</h1>

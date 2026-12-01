@@ -31,14 +31,14 @@ export const en = {
   'activity.error': 'Could not load your activity.',
   'privacy.title': 'Privacy notice',
   'privacy.intro':
-    'Retrobook is a local educational parody and demo. Please do not use a real password or post sensitive personal information.',
+    'Fesbuk is a local educational parody and demo. Please do not use a real password or post sensitive personal information.',
   'privacy.data.title': 'Information in this demo',
   'privacy.data.body':
     'The app stores account details (email, username, and display name), profile information and photos you choose to add, posts, comments, likes, and friend connections.',
   'privacy.security.title': 'How it is handled',
   'privacy.security.body':
     'Passwords are stored as secure hashes. This demo stores its database and uploaded photos on the local development server; it is not intended for public use.',
-  'privacy.home': 'Back to Retrobook',
+  'privacy.home': 'Back to Fesbuk',
 
   'auth.login.identifier': 'Email or username',
   'auth.login.password': 'Password',

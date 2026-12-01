@@ -7,7 +7,7 @@ import type {
   Paged,
   Relationship,
   UserSummary,
-} from '@retrobook/shared'
+} from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { NEWEST_FIRST } from '../../common/keyset'
 import { escapeLike } from '../../common/like'

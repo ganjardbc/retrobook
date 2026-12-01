@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import type { Paged, UserSummary } from '@retrobook/shared'
+import type { Paged, UserSummary } from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { PrismaService } from '../../prisma/prisma.service'
 import { VisibilityService } from '../visibility/visibility.service'

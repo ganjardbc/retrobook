@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import { onBeforeUnmount, watch, type ComponentPublicInstance } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import Button from '@/components/Button.vue'

@@ -9,7 +9,7 @@ import {
   type TrendingTag,
   type UserSummary,
   type YearInReview,
-} from '@retrobook/shared'
+} from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { afterCursor, cmp, NEWEST_FIRST } from '../../common/keyset'
 import { escapeLike } from '../../common/like'

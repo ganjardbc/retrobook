@@ -1,4 +1,4 @@
-import type { Paged, Post } from '@retrobook/shared'
+import type { Paged, Post } from '@fesbuk/shared'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { postsApi } from '@/modules/posts/services/api'

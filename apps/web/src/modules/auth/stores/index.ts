@@ -1,4 +1,4 @@
-import type { AuthSession } from '@retrobook/shared'
+import type { AuthSession } from '@fesbuk/shared'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { authApi, type RegisterInput } from '@/modules/auth/services/api'

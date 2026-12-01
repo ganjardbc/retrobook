@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, reactive, ref } from 'vue'
 import { adminBotsApi, type Bot } from '@/modules/bots/services/api'
 

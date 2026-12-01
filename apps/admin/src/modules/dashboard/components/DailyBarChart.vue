@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 import type { DailyCount } from '@/modules/dashboard/services/types'
 
 const props = defineProps<{ items: DailyCount[]; label: string; loading?: boolean }>()

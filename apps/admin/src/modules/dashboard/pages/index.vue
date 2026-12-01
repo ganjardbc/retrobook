@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 import { RouterLink } from 'vue-router'
 import DailyBarChart from '@/modules/dashboard/components/DailyBarChart.vue'
 import { useDashboardStore } from '@/modules/dashboard/stores'

@@ -1,4 +1,4 @@
-import type { ChatFriend, ChatMessage, FriendActivity, UserSummary } from '@retrobook/shared'
+import type { ChatFriend, ChatMessage, FriendActivity, UserSummary } from '@fesbuk/shared'
 import { defineStore } from 'pinia'
 import { computed, reactive, ref } from 'vue'
 import { useAuthStore } from '@/modules/auth/stores'

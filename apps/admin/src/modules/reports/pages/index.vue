@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 import { onMounted, ref, watch } from 'vue'
 import { useReportsStore } from '@/modules/reports/stores'
 import type { AdminReport, ReportAction, ReportStatus } from '@/modules/reports/services/types'

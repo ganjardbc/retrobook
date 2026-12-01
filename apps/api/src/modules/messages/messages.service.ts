@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
-import type { ChatFriend, ChatMessage, Conversation, Paged } from '@retrobook/shared'
+import type { ChatFriend, ChatMessage, Conversation, Paged } from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { NEWEST_FIRST } from '../../common/keyset'
 import { PrismaService } from '../../prisma/prisma.service'

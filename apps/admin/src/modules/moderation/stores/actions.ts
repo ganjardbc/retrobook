@@ -4,7 +4,7 @@ import type {
   ModerationFilter,
   ModerationResource,
 } from '@/modules/moderation/services/types'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 type StoreContext = {
   resource: ModerationResource

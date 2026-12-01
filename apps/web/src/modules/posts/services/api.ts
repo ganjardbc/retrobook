@@ -1,4 +1,4 @@
-import type { FeedSort, Paged, Post, PostFeeling, Privacy, YearInReview } from '@retrobook/shared'
+import type { FeedSort, Paged, Post, PostFeeling, Privacy, YearInReview } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const postsApi = {

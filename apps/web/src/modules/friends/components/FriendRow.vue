@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserSummary } from '@retrobook/shared'
+import type { UserSummary } from '@fesbuk/shared'
 import EntityRow from '@/components/EntityRow.vue'
 
 defineProps<{ user: UserSummary; meta?: string; compact?: boolean }>()

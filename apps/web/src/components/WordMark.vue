@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { APP_NAME } from '@retrobook/shared'
+import { APP_NAME } from '@fesbuk/shared'
 
 /** `text`: nama saja (halaman tamu, legal). `mark`: hanya kotak berinisial, gaya lockup admin (navbar AppLayout). */
 withDefaults(defineProps<{ variant?: 'text' | 'mark' }>(), { variant: 'text' })

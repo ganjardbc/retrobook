@@ -2,7 +2,7 @@
 
 Fun project: jejaring sosial **parodi** bertampilan 2014 sampai Maret 2015, lengkap dengan user app, admin panel, dan API. Stack mengikuti Insell: Vue 3 + Vite, NestJS, Prisma, MySQL, PNPM monorepo, Socket.IO.
 
-> Nama sementara: **retrobook**; logo belum ada (sementara wordmark teks). Proyek memakai nama, logo, dan ikon buatan sendiri, dengan label parodi di footer dan halaman register. Tidak ada halaman login yang meniru situs asli.
+> Nama sementara: **fesbuk**; logo belum ada (sementara wordmark teks). Proyek memakai nama, logo, dan ikon buatan sendiri, dengan label parodi di footer dan halaman register. Tidak ada halaman login yang meniru situs asli.
 
 ## Daftar dokumen
 

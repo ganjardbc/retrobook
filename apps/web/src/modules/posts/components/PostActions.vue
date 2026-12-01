@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 // Bukan tombol ikon besar: tautan teks seperti era 2015 (UX-04). Comment dan Share menyusul di T-16 dan T-23.
 defineProps<{ liked: boolean; saved?: boolean; busy?: boolean }>()

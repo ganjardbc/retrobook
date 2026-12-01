@@ -1,4 +1,4 @@
-import type { Paged, PokeItem } from '@retrobook/shared'
+import type { Paged, PokeItem } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const pokesApi = {

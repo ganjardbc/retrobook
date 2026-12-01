@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Post } from '@retrobook/shared'
+import type { Post } from '@fesbuk/shared'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAuthStore } from '@/modules/auth/stores'

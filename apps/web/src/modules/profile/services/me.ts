@@ -1,4 +1,4 @@
-import type { Profile } from '@retrobook/shared'
+import type { Profile } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export type ProfileInput = {

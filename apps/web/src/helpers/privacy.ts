@@ -1,4 +1,4 @@
-import type { Privacy } from '@retrobook/shared'
+import type { Privacy } from '@fesbuk/shared'
 
 /** Ikon privasi (bola dunia, dua orang, gembok) yang dipakai selektor privasi. */
 export const PRIVACY_ICONS: Record<Privacy, string> = {

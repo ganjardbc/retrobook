@@ -1,6 +1,6 @@
 import { adminSession } from '@/helpers/session'
 import { adminAuthApi, adminFetch, AdminApiError } from '@/modules/auth/services/api'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 type RequestOptions = { method?: string; body?: unknown }

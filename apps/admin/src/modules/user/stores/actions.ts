@@ -2,7 +2,7 @@ import type { AdminUser, UserListFilters } from '@/modules/user/services/types'
 import type { AdminUserDetail } from '@/modules/user/services/types'
 import { adminUsersApi } from '@/modules/user/services/api'
 import { AdminApiError } from '@/modules/auth/services/api'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 type UserStoreContext = {
   users: AdminUser[]

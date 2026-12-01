@@ -5,7 +5,7 @@ RUN corepack enable
 WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @retrobook/shared build && pnpm --filter @retrobook/${APP} build
+RUN pnpm --filter @fesbuk/shared build && pnpm --filter @fesbuk/${APP} build
 
 FROM nginx:1.27-alpine
 ARG APP=web

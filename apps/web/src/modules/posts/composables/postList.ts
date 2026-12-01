@@ -1,4 +1,4 @@
-import type { Paged, Post } from '@retrobook/shared'
+import type { Paged, Post } from '@fesbuk/shared'
 import { ref } from 'vue'
 import { postsApi } from '@/modules/posts/services/api'
 

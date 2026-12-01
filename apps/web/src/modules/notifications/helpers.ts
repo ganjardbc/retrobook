@@ -1,4 +1,4 @@
-import type { AppNotification } from '@retrobook/shared'
+import type { AppNotification } from '@fesbuk/shared'
 
 /** Tujuan satu notifikasi: post bila ada, selain itu halaman yang relevan. */
 export function notificationTarget(n: AppNotification, selfUsername?: string): string {

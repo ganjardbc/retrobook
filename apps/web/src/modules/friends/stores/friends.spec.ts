@@ -1,4 +1,4 @@
-import type { FriendRequest, FriendsPage, Paged, UserSummary } from '@retrobook/shared'
+import type { FriendRequest, FriendsPage, Paged, UserSummary } from '@fesbuk/shared'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { friendsApi } from '@/modules/friends/services/api'

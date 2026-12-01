@@ -1,4 +1,4 @@
-import type { AppNotification, Paged } from '@retrobook/shared'
+import type { AppNotification, Paged } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const notificationsApi = {

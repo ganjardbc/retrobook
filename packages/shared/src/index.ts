@@ -1,4 +1,4 @@
-export const APP_NAME = 'retrobook'
+export const APP_NAME = 'fesbuk'
 
 export * from './enums'
 export * from './errors'

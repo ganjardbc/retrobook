@@ -1,4 +1,4 @@
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 
 const MIN = 60_000
 const HOUR = 60 * MIN

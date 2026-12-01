@@ -1,4 +1,4 @@
-import type { Comment, Paged } from '@retrobook/shared'
+import type { Comment, Paged } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const commentsApi = {

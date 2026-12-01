@@ -1,4 +1,4 @@
-import type { AppNotification } from '@retrobook/shared'
+import type { AppNotification } from '@fesbuk/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { PRIVACIES } from '@retrobook/shared'
-import { t, intlLocale } from '@retrobook/shared/i18n'
+import { PRIVACIES } from '@fesbuk/shared'
+import { t, intlLocale } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, ref, watch } from 'vue'
 import Button from '@/components/Button.vue'

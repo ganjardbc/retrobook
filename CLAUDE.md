@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-Panduan untuk Claude Code di repo **retrobook**. Baca ini dulu, lalu buka dokumen di `docs/` sesuai tugas.
+Panduan untuk Claude Code di repo **fesbuk**. Baca ini dulu, lalu buka dokumen di `docs/` sesuai tugas.
 
 ## Proyek
 
-retrobook adalah jejaring sosial **parodi** bertampilan 2014 sampai Maret 2015: user app, admin panel, dan satu API. Ini fun project (pembelajaran, demo, bahan konten Coderium), bukan produk komersial. Pemilik: Ganjar, yang memutuskan arsitektur.
+fesbuk adalah jejaring sosial **parodi** bertampilan 2014 sampai Maret 2015: user app, admin panel, dan satu API. Ini fun project (pembelajaran, demo, bahan konten Coderium), bukan produk komersial. Pemilik: Ganjar, yang memutuskan arsitektur.
 
 Status: dokumentasi draf 1 selesai; T-01 (monorepo) dan T-02 (env, Compose opsional) dan T-03 (skema Prisma inti, migrasi pertama), T-04 (kerangka NestJS), T-05 (modul Auth), T-06 (tokens.css, tipe bersama), T-07 (app Vue dasar, login, register), T-08 (token terukur), T-09 (CI dasar), T-10 (layout tiga kolom), T-11 (upload gambar), T-12 (API post, feed, `VisibilityService`), T-14 (StatusBox, PostCard, feed), T-15 (like), T-16 (komentar), T-17 (matriks privasi), T-18 (API pertemanan), T-19 (halaman /friends), T-20 (API profil, timeline), T-21 (UI profil), T-22 (edit profil, foto), T-23 (share post), dan T-24 (tab Friends dan Photos, grid teman) selesai: minggu 3 tuntas; T-31 (gateway Socket.IO `/realtime`) T-32 (API notifikasi), T-33 (Jewel dan badge realtime), T-34 (poke), dan T-35 (wall post dan tag) selesai: minggu 5 tuntas; T-36 (API pesan) dan T-37 (ChatSidebar, ChatDock, jewel pesan), T-38 (indikator mengetik dan terbaca), T-39 (pencarian orang), T-40 (rate limit), T-41 (saran teman dan birthday), T-42 (hashtag dan trending), T-43 (sort feed), T-44 (YearScroller), T-45 (tombol Report dan API laporan), T-46 (E2E-06 dan 07, dua browser), dan T-47 (pencocokan visual dan demo Fase 2) selesai. Fase 1 (minggu 1 sampai 4) dan Fase 2 (R2) selesai. T-55 (antrean laporan admin), T-56 (kata terlarang), T-57 (pengaturan sistem), T-58 (pengumuman), T-59 (audit log), dan T-60 (tes admin, E2E-08 sampai 10) selesai: minggu 9 tuntas. T-61 (hardening) dan T-63 (performa) selesai; T-62 (Docker Compose produksi): berkas siap di `docker-compose.prod.yml` dan `deploy/`, uji `up --build` dari nol menunggu daemon Docker. T-64 (README) dan T-65 (seeder lengkap) selesai. Bonus T-66 (bot), T-67 (tema Time Travel), dan T-68 (block UI, activity log) selesai. T-69 (Sponsored, kelola trending) dan T-70 (reset password, pengiriman email menunggu penyedia) selesai. Backlog di luar jadwal T-71 sampai T-90 selesai (album, grup, event, notes, life event, privasi profil, hapus akun, komentar foto dan like, feeling, On This Day, Save, Year in Review, cari isi post, aksesibilitas, E2E, audit privasi, performa, favicon, demo). Lanjut: uji Docker T-62, keputusan D-3, D-7, dan D-8 (kontras), serta ThemeSwitcher yang belum terpasang di UI (THM-01).
 
@@ -52,7 +52,7 @@ src/plugins/http.ts         klien HTTP; src/helpers/ util bersama
 
 Modul: auth, feed, posts (kartu post, komentar, like, share), friends, profile, legal, error. Setiap modul mengekspor rutenya di `router/index.ts`; `meta.app: true` berarti rute berada di dalam AppLayout. Rute dinamis `/:username` otomatis didaftarkan setelah rute statis. Store tetap setup store Pinia (satu `stores/index.ts`), bukan dipecah state/getters/actions.
 
-Nama aplikasi (`retrobook`) disimpan di satu konstanta di `packages/shared`; jangan menulisnya langsung di komponen.
+Nama aplikasi (`fesbuk`) disimpan di satu konstanta di `packages/shared`; jangan menulisnya langsung di komponen.
 
 ## Perintah
 
@@ -60,14 +60,14 @@ Skrip akar yang sudah jalan: `pnpm install`, `pnpm lint` (ESLint di akar, bukan 
 
 ```bash
 pnpm install        # juga membangun packages/shared ke dist/ (script prepare), dibutuhkan API dan typecheck
-pnpm dev            # web, admin, api bersamaan (belum; sementara: pnpm --filter @retrobook/api dev dan pnpm --filter @retrobook/web dev)
+pnpm dev            # web, admin, api bersamaan (belum; sementara: pnpm --filter @fesbuk/api dev dan pnpm --filter @fesbuk/web dev)
 pnpm lint
 pnpm -r test        # Jest + Vitest
 pnpm test:e2e       # Playwright
-pnpm --filter @retrobook/db migrate
-pnpm --filter @retrobook/db seed          # belum ada (T-26)
-pnpm --filter @retrobook/db migrate:deploy # terapkan migrasi tanpa prompt
-pnpm --filter @retrobook/db migrate:test   # migrasi ke DB uji (TEST_DATABASE_URL); wajib sebelum tes API
+pnpm --filter @fesbuk/db migrate
+pnpm --filter @fesbuk/db seed          # belum ada (T-26)
+pnpm --filter @fesbuk/db migrate:deploy # terapkan migrasi tanpa prompt
+pnpm --filter @fesbuk/db migrate:test   # migrasi ke DB uji (TEST_DATABASE_URL); wajib sebelum tes API
 # default dev TANPA Docker: pakai MySQL lokal (brew), DATABASE_URL di .env
 # docker compose up -d mysql mysql-test   # opsional
 ```
@@ -75,7 +75,7 @@ pnpm --filter @retrobook/db migrate:test   # migrasi ke DB uji (TEST_DATABASE_UR
 ## Aturan yang tidak boleh dilanggar
 
 ### Identitas dan hukum
-- **Jangan memakai nama, logo, ikon, sprite, atau aset merek asli** dari situs yang ditiru, dan jangan menulis kata "facebook" di UI, kode, atau teks aplikasi. Nama sementara: **retrobook**. Logo belum ada; pakai wordmark teks.
+- **Jangan memakai nama, logo, ikon, sprite, atau aset merek asli** dari situs yang ditiru, dan jangan menulis kata "facebook" di UI, kode, atau teks aplikasi. Nama sementara: **fesbuk**. Logo belum ada; pakai wordmark teks.
 - **Tanpa halaman login atau domain yang meniru situs asli.** Susunan boleh mengacu pada referensi; teks, ikon, dan merek buatan sendiri.
 - Label parodi ("Fun project / parodi") wajib di footer dan halaman register.
 - Gambar di `docs/assets/reference/` hanya referensi pribadi: jangan dimasukkan ke build, bundle, atau commit publik.

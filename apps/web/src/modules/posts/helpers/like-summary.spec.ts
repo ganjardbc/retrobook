@@ -1,4 +1,4 @@
-import type { Post, UserSummary } from '@retrobook/shared'
+import type { Post, UserSummary } from '@fesbuk/shared'
 import { describe, expect, it } from 'vitest'
 import { likeSummaryParts, likeSummaryText } from '@/modules/posts/helpers/like-summary'
 

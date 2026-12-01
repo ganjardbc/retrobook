@@ -32,14 +32,14 @@ export const id: Record<keyof typeof en, string> = {
   'activity.error': 'Aktivitasmu tidak dapat dimuat.',
   'privacy.title': 'Pemberitahuan privasi',
   'privacy.intro':
-    'Retrobook adalah parodi dan demo edukasi lokal. Jangan memakai kata sandi asli atau memposting informasi pribadi yang sensitif.',
+    'Fesbuk adalah parodi dan demo edukasi lokal. Jangan memakai kata sandi asli atau memposting informasi pribadi yang sensitif.',
   'privacy.data.title': 'Informasi dalam demo ini',
   'privacy.data.body':
     'Aplikasi menyimpan data akun (email, username, dan nama tampilan), informasi profil dan foto yang kamu tambahkan, post, komentar, suka, dan koneksi pertemanan.',
   'privacy.security.title': 'Cara penanganannya',
   'privacy.security.body':
     'Kata sandi disimpan sebagai hash yang aman. Demo ini menyimpan basis data dan foto unggahan di server pengembangan lokal; tidak ditujukan untuk penggunaan publik.',
-  'privacy.home': 'Kembali ke Retrobook',
+  'privacy.home': 'Kembali ke Fesbuk',
 
   'auth.login.identifier': 'Email atau username',
   'auth.login.password': 'Kata sandi',

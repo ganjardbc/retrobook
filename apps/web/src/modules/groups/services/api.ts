@@ -1,4 +1,4 @@
-import type { GroupPrivacy, GroupSummary, Paged, Post } from '@retrobook/shared'
+import type { GroupPrivacy, GroupSummary, Paged, Post } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const groupsApi = {

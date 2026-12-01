@@ -1,5 +1,5 @@
 {
-  "name": "@retrobook/admin",
+  "name": "@fesbuk/admin",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@retrobook/shared": "workspace:*",
+    "@fesbuk/shared": "workspace:*",
     "pinia": "^4.1.0",
     "vue": "^3.5.46",
     "vue-router": "^5.5.1"

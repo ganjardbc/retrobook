@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import { Icon } from '@iconify/vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'

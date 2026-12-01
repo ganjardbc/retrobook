@@ -1,5 +1,5 @@
 {
-  "name": "@retrobook/web",
+  "name": "@fesbuk/web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@iconify/vue": "^5.0.5",
-    "@retrobook/shared": "workspace:^",
+    "@fesbuk/shared": "workspace:^",
     "pinia": "^4.1.0",
     "socket.io-client": "^4.8.4",
     "vue": "^3.5.46",

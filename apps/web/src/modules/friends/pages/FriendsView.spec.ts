@@ -1,4 +1,4 @@
-import type { FriendRequest, FriendsPage, UserSummary } from '@retrobook/shared'
+import type { FriendRequest, FriendsPage, UserSummary } from '@fesbuk/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

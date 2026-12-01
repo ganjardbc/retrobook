@@ -1,5 +1,5 @@
-import type { Post } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Post } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 
 /** Potongan kalimat: teks biasa, atau nama yang dijadikan tautan ke profil. */
 export type SummaryPart = { text: string; username?: string }

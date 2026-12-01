@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { NotifType, Prisma } from '@prisma/client'
-import type { Paged, UserSummary } from '@retrobook/shared'
+import type { Paged, UserSummary } from '@fesbuk/shared'
 import { PrismaService } from '../../prisma/prisma.service'
 import { RealtimeGateway } from '../realtime/realtime.gateway'
 import { VisibilityService } from '../visibility/visibility.service'

@@ -15,12 +15,12 @@ await mkdir(outputDir, { recursive: true })
 try {
   await page.goto(`${baseURL}/login`)
   await page.getByLabel('Email or username').fill('alice')
-  await page.getByLabel('Password').fill('retrobook-demo')
+  await page.getByLabel('Password').fill('fesbuk-demo')
   await page.getByRole('button', { name: 'Log In' }).click()
   await page.getByLabel("What's on your mind?").waitFor()
 
   const moment = new Date().toISOString().slice(0, 16).replace('T', ' ')
-  const demoPost = `Hello from the Retrobook Phase 1 demo — ${moment}.`
+  const demoPost = `Hello from the Fesbuk Phase 1 demo — ${moment}.`
   await page.getByLabel("What's on your mind?").fill(demoPost)
   await page.getByLabel('Who can see this post?').selectOption('PUBLIC')
   await page.getByRole('button', { name: 'Post', exact: true }).click()

@@ -19,7 +19,7 @@ jobs:
         image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: ci-root-password
-          MYSQL_DATABASE: retrobook_test
+          MYSQL_DATABASE: fesbuk_test
         ports:
           - 3306:3306
         options: >-
@@ -27,8 +27,8 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
     env:
       # Hanya untuk CI; bukan rahasia asli.
-      DATABASE_URL: mysql://root:ci-root-password@127.0.0.1:3306/retrobook_test
-      TEST_DATABASE_URL: mysql://root:ci-root-password@127.0.0.1:3306/retrobook_test
+      DATABASE_URL: mysql://root:ci-root-password@127.0.0.1:3306/fesbuk_test
+      TEST_DATABASE_URL: mysql://root:ci-root-password@127.0.0.1:3306/fesbuk_test
       JWT_SECRET: ci-only-secret-not-for-production
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +40,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Prisma client dan migrasi
         run: |
-          pnpm --filter @retrobook/db exec prisma generate
-          pnpm --filter @retrobook/db exec prisma migrate deploy
+          pnpm --filter @fesbuk/db exec prisma generate
+          pnpm --filter @fesbuk/db exec prisma migrate deploy
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck

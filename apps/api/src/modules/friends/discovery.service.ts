@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
-import type { FriendSuggestion, UserSummary } from '@retrobook/shared'
+import type { FriendSuggestion, UserSummary } from '@fesbuk/shared'
 import { PrismaService } from '../../prisma/prisma.service'
 import { VisibilityService } from '../visibility/visibility.service'
 import { cmp } from '../../common/keyset'

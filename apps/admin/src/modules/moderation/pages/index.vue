@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 import AdminDataTable, { type TableColumn } from '@/components/AdminDataTable.vue'
 import { useModerationStore } from '@/modules/moderation/stores'
 import type {

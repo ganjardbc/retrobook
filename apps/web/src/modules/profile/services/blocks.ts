@@ -1,4 +1,4 @@
-import type { Paged, UserSummary } from '@retrobook/shared'
+import type { Paged, UserSummary } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const blocksApi = {

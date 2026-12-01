@@ -1,4 +1,4 @@
-import type { MessageKey } from '@retrobook/shared/i18n'
+import type { MessageKey } from '@fesbuk/shared/i18n'
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp']

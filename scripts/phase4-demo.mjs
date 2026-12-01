@@ -4,12 +4,12 @@ import { join, resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 
 // Demo pasca-R4 (T-81 sampai T-84): Alice menyimpan post, membuka On This Day dan Year in Review,
-// lalu mencari isi post. Prasyarat: seed dijalankan (akun alice / retrobook-demo), web dan API hidup,
+// lalu mencari isi post. Prasyarat: seed dijalankan (akun alice / fesbuk-demo), web dan API hidup,
 // dan DATABASE_URL menunjuk DB yang sama dengan API (skrip menambah dua post lama milik alice).
 //   DATABASE_URL=... DEMO_BASE_URL=http://127.0.0.1:5176 node scripts/phase4-demo.mjs
 const outputDir = join(process.cwd(), 'docs/demo')
 const webURL = process.env.DEMO_BASE_URL ?? 'http://127.0.0.1:5176'
-const password = 'retrobook-demo'
+const password = 'fesbuk-demo'
 const size = { width: 1440, height: 900 }
 const { PrismaClient } = createRequire(resolve('apps/api/package.json'))('@prisma/client')
 const prisma = new PrismaClient()

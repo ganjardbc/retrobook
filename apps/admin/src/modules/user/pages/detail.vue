@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 import { computed, onMounted, ref } from 'vue'
-import { isUuid } from '@retrobook/shared'
+import { isUuid } from '@fesbuk/shared'
 import { useRoute, useRouter } from 'vue-router'
 import { AdminApiError } from '@/modules/auth/services/api'
 import { adminUsersApi } from '@/modules/user/services/api'

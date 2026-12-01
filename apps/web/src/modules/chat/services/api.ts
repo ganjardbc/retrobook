@@ -4,7 +4,7 @@ import type {
   ChatMessage,
   Conversation,
   Paged,
-} from '@retrobook/shared'
+} from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 const page = (cursor?: string | null, limit = 20) =>

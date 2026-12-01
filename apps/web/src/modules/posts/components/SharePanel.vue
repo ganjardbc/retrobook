@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { PRIVACIES, type Post, type Privacy } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import { PRIVACIES, type Post, type Privacy } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { ref } from 'vue'
 import { ApiRequestError } from '@/plugins/http'
 import { postsApi } from '@/modules/posts/services/api'

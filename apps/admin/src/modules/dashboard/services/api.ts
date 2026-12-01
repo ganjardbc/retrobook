@@ -1,6 +1,6 @@
 import type { DashboardStats } from './types'
 import { adminSession } from '@/helpers/session'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 type DashboardSummary = Omit<DashboardStats, 'registrationsByDay' | 'postsByDay'>

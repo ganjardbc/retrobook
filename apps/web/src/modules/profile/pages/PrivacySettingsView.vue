@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { PRIVACIES } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import { PRIVACIES } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Button from '@/components/Button.vue'

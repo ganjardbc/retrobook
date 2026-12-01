@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { intlLocale, t } from '@retrobook/shared/i18n'
+import { intlLocale, t } from '@fesbuk/shared/i18n'
 import { onMounted, reactive, ref } from 'vue'
 import {
   adminAuditLogsApi,

@@ -1,4 +1,4 @@
-# retrobook
+# fesbuk
 
 Jejaring sosial **parodi** bertampilan 2014 sampai Maret 2015: user app, admin panel, dan satu API.
 
@@ -25,10 +25,10 @@ Butuh Node 22+, PNPM 9, dan MySQL 8 lokal (mis. `brew install mysql`).
 
 ```bash
 cp .env.example .env              # sesuaikan DATABASE_URL dan JWT_SECRET
-mysql -uroot -e "CREATE DATABASE retrobook; CREATE DATABASE retrobook_test;"
+mysql -uroot -e "CREATE DATABASE fesbuk; CREATE DATABASE fesbuk_test;"
 pnpm install                      # juga membangun packages/shared
-pnpm --filter @retrobook/db migrate:deploy
-pnpm --filter @retrobook/db seed  # data demo (lihat di bawah)
+pnpm --filter @fesbuk/db migrate:deploy
+pnpm --filter @fesbuk/db seed  # data demo (lihat di bawah)
 pnpm dev                          # api :3030, web :5173, admin :5174
 ```
 
@@ -36,27 +36,27 @@ Buka `http://localhost:5173` (user app) dan `http://localhost:5174` (admin). MyS
 
 ## Data demo
 
-`pnpm --filter @retrobook/db seed` membuat 30 user, 1 admin, 120 pertemanan (campuran diterima dan menunggu), 200 post (campuran privasi dan hashtag), 600 komentar, 1.000 like, 300 pesan (sebagian belum dibaca), 10 laporan, 2 pengaturan, dan 10 kata terlarang. Aman dijalankan ulang (tidak mengubah apa pun bila data sudah ada). `SEED_RESET=true` menghapus **semua** data lalu mengisi ulang; seed menolak jalan di production.
+`pnpm --filter @fesbuk/db seed` membuat 30 user, 1 admin, 120 pertemanan (campuran diterima dan menunggu), 200 post (campuran privasi dan hashtag), 600 komentar, 1.000 like, 300 pesan (sebagian belum dibaca), 10 laporan, 2 pengaturan, dan 10 kata terlarang. Aman dijalankan ulang (tidak mengubah apa pun bila data sudah ada). `SEED_RESET=true` menghapus **semua** data lalu mengisi ulang; seed menolak jalan di production.
 
 | Akun       | Login                                  | Password         |
 | ---------- | -------------------------------------- | ---------------- |
-| User demo  | `alice`, `bob`, `carol`, ... (30 akun) | `retrobook-demo` |
-| Admin demo | `admin` (admin panel)                  | `retrobook-demo` |
+| User demo  | `alice`, `bob`, `carol`, ... (30 akun) | `fesbuk-demo` |
+| Admin demo | `admin` (admin panel)                  | `fesbuk-demo` |
 
 Admin untuk lingkungan nyata dibuat dengan skrip, bukan seed:
 
 ```bash
 ADMIN_EMAIL=you@example.com ADMIN_USERNAME=you ADMIN_DISPLAY_NAME="You" ADMIN_PASSWORD='min-12-karakter' \
-  pnpm --filter @retrobook/api admin:create
+  pnpm --filter @fesbuk/api admin:create
 ```
 
 ## Tes dan kualitas
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm format:check
-pnpm --filter @retrobook/db migrate:test   # wajib sebelum tes API
-pnpm --filter @retrobook/api test          # integrasi API (DB retrobook_test)
-pnpm --filter @retrobook/web test          # Vitest web (admin: --filter @retrobook/admin)
+pnpm --filter @fesbuk/db migrate:test   # wajib sebelum tes API
+pnpm --filter @fesbuk/api test          # integrasi API (DB fesbuk_test)
+pnpm --filter @fesbuk/web test          # Vitest web (admin: --filter @fesbuk/admin)
 pnpm test:e2e                              # Playwright, termasuk skenario admin
 pnpm perf:read                             # uji performa baca; lihat docs/07-test-plan.md bagian 5
 ```

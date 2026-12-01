@@ -1,4 +1,4 @@
-import type { Paged, Post, TrendingTag, UserSummary } from '@retrobook/shared'
+import type { Paged, Post, TrendingTag, UserSummary } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const MIN_QUERY = 2

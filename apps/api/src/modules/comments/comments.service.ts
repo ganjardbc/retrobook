@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
-import type { Comment as CommentDto, Paged, UserSummary } from '@retrobook/shared'
+import type { Comment as CommentDto, Paged, UserSummary } from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { PrismaService } from '../../prisma/prisma.service'
 import { BlockedWordsService } from '../blocked-words/blocked-words.service'

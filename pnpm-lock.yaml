@@ -38,7 +38,7 @@ importers:
 
   apps/admin:
     dependencies:
-      '@retrobook/shared':
+      '@fesbuk/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       pinia:
@@ -66,6 +66,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@fesbuk/shared':
+        specifier: workspace:^
+        version: link:../../packages/shared
       '@nestjs/common':
         specifier: ^11
         version: 11.2.11(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
@@ -90,9 +93,6 @@ importers:
       '@prisma/client':
         specifier: ^6.19
         version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
-      '@retrobook/shared':
-        specifier: workspace:^
-        version: link:../../packages/shared
       argon2:
         specifier: ^0.45.2
         version: 0.45.2
@@ -151,12 +151,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@fesbuk/shared':
+        specifier: workspace:^
+        version: link:../../packages/shared
       '@iconify/vue':
         specifier: ^5.0.5
         version: 5.0.5(vue@3.5.46(typescript@5.9.3))
-      '@retrobook/shared':
-        specifier: workspace:^
-        version: link:../../packages/shared
       pinia:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3))

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Post } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Post } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Button from '@/components/Button.vue'

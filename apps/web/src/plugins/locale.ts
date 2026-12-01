@@ -1,5 +1,5 @@
 import { shallowRef } from 'vue'
-import { bindLocaleReader, initLocale, onLocaleChange } from '@retrobook/shared/i18n'
+import { bindLocaleReader, initLocale, onLocaleChange } from '@fesbuk/shared/i18n'
 
 /**
  * Bahasa antarmuka (D-2: Inggris bawaan, Indonesia opsional). `t()` membaca ref ini di dalam render,

@@ -16,7 +16,7 @@ await mkdir(outputDir, { recursive: true })
 async function login(page, username) {
   await page.goto(`${baseURL}/login`)
   await page.getByLabel('Email or username').fill(username)
-  await page.getByLabel('Password').fill('retrobook-demo')
+  await page.getByLabel('Password').fill('fesbuk-demo')
   await page.getByRole('button', { name: 'Log In' }).click()
   await page.getByLabel("What's on your mind?").waitFor()
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import { useRoute, useRouter } from 'vue-router'
 import { safeAdminRedirect } from '@/core/router'
@@ -39,7 +39,7 @@ async function submit() {
   <main class="login-page">
     <section class="login-card">
       <div class="brand-lockup">
-        <span class="brand-mark">r</span><span>retrobook <small>ADMIN</small></span>
+        <span class="brand-mark">f</span><span>fesbuk <small>ADMIN</small></span>
       </div>
       <LanguageSwitcher class="login-lang" />
       <p class="eyebrow">{{ t('admin.login.eyebrow') }}</p>
@@ -78,7 +78,7 @@ async function submit() {
       <div class="aside-orbit orbit-one" />
       <div class="aside-orbit orbit-two" />
       <div class="aside-content">
-        <span class="eyebrow">RETROBOOK / MODERATION</span>
+        <span class="eyebrow">FESBUK / MODERATION</span>
         <p>{{ t('admin.login.aside') }}</p>
         <span class="aside-caption">{{ t('admin.login.caption') }}</span>
       </div>

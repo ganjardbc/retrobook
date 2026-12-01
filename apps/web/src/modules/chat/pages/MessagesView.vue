@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ChatFriend, ChatMessage, Conversation, UserSummary } from '@retrobook/shared'
-import { isUuid } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { ChatFriend, ChatMessage, Conversation, UserSummary } from '@fesbuk/shared'
+import { isUuid } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'

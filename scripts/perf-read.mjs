@@ -1,7 +1,7 @@
 // T-63: uji performa baca (docs/07-test-plan.md bagian 5). Mengisi DB uji dengan 30 user, 200 post,
 // 120 pertemanan (skala bisa dinaikkan: PERF_USERS, PERF_POSTS, PERF_FRIENDS), lalu menembak /feed dan /users/:u/posts dengan 50 permintaan paralel dan memeriksa p95.
 //
-//   DATABASE_URL=mysql://.../retrobook_perf API_URL=http://127.0.0.1:3030 node scripts/perf-read.mjs
+//   DATABASE_URL=mysql://.../fesbuk_perf API_URL=http://127.0.0.1:3030 node scripts/perf-read.mjs
 //
 // API harus hidup di DB yang sama dan memakai RATE_LIMIT_DISABLED=true. Skrip MENGHAPUS isi DB itu,
 // jadi hanya mau jalan bila nama DB berakhiran _test atau _perf.
@@ -18,7 +18,7 @@ const ROUNDS = 4
 const N_USERS = Number(process.env.PERF_USERS ?? 30)
 const N_POSTS = Number(process.env.PERF_POSTS ?? 200)
 const N_FRIENDS = Number(process.env.PERF_FRIENDS ?? 120)
-const password = 'retrobook-demo'
+const password = 'fesbuk-demo'
 const hash =
   '$argon2id$v=19$m=65536,t=3,p=4$qbLW7vgZD4VFM2ttdiKLeQ$jnhFgQUHsG84bxHhW+R0zthz/2/3fH4xFQdDGaCYQ+Y'
 

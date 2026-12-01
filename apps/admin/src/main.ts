@@ -1,4 +1,4 @@
-import { APP_NAME } from '@retrobook/shared'
+import { APP_NAME } from '@fesbuk/shared'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import App from '@/App.vue'

@@ -186,7 +186,7 @@ Berkas ada di `assets/reference/` (hanya untuk pengukuran dan pembandingan priba
 ## 6. Ikon dan aset
 
 - Ikon dibuat sendiri sebagai SVG satu warna (atau sprite) dalam `apps/web/src/assets/icons/`; jangan menyalin sprite dari situs asli.
-- Logo: wordmark sederhana buatan sendiri; nama sementara **retrobook** (huruf kecil semua). Logo belum ada, jadi sementara pakai teks "retrobook" dengan font tebal berwarna putih di navbar.
+- Logo: wordmark sederhana buatan sendiri; nama sementara **fesbuk** (huruf kecil semua). Logo belum ada, jadi sementara pakai teks "fesbuk" dengan font tebal berwarna putih di navbar.
 - Avatar bawaan: siluet netral buatan sendiri.
 - Gambar seeder: placeholder lisensi bebas atau gambar generik buatan sendiri.
 
@@ -243,9 +243,9 @@ Screenshot 1440 × 900 dan halaman penuh ada di `docs/demo/phase2-chat.png` dan 
 Cocok dengan ref-1: navbar biru dengan wordmark, kolom pencarian putih, jewel teman/pesan/notifikasi dengan badge merah; kolom kanan berisi Birthdays, People You May Know, dan Chat dengan titik hijau online; jendela chat bergaya docked (kepala biru, gelembung pesan, "Seen", "Bob Miller is typing..."); wall post tampil sebagai "Alice Chen ▸ Bob Miller" dan kotak status memakai placeholder "Write something to ...".
 
 Selisih yang tercatat (bukan diperbaiki diam-diam, sesuai test plan bagian 7):
-1. Menu kiri ref-1 memuat banyak bagian (Favorites, Pages, Groups, Apps); retrobook hanya News Feed, Friends, Pokes. Sengaja, di luar scope PRD.
-2. Chat di ref-1 berupa strip penuh tinggi di tepi kanan layar; di retrobook berupa modul di kolom kanan dan jendela chat melayang di atas feed.
-3. Kolom kanan ref-1 punya kartu berita/grup; retrobook belum (di luar scope). Ticker aktivitas teman yang baru chat dalam 60 menit (online atau tidak) (like, komentar, post baru) sudah ada di atas daftar teman pada `ChatSidebar` (disetujui Ganjar).
+1. Menu kiri ref-1 memuat banyak bagian (Favorites, Pages, Groups, Apps); fesbuk hanya News Feed, Friends, Pokes. Sengaja, di luar scope PRD.
+2. Chat di ref-1 berupa strip penuh tinggi di tepi kanan layar; di fesbuk berupa modul di kolom kanan dan jendela chat melayang di atas feed.
+3. Kolom kanan ref-1 punya kartu berita/grup; fesbuk belum (di luar scope). Ticker aktivitas teman yang baru chat dalam 60 menit (online atau tidak) (like, komentar, post baru) sudah ada di atas daftar teman pada `ChatSidebar` (disetujui Ganjar).
 4. Foto profil seed hanya satu; avatar lain inisial.
 
 ### Hasil penyelarasan dengan ref-5 (feed 2015)
@@ -256,5 +256,5 @@ Selisih yang tercatat (bukan diperbaiki diam-diam, sesuai test plan bagian 7):
 - Kartu post: menu berupa chevron; foto memakai ukuran natural (maksimal 520 px tinggi); komentar menampilkan "waktu · Like · 👍 n".
 - Urutan feed berupa tautan kecil "Sort ▾".
 - Strip chat: teman offline menampilkan waktu terakhir aktif ("5m", "2h", "3d") dari `lastSeenAt`.
-- Footer: "English (US) · Privacy", label parodi, dan "retrobook © 2015".
+- Footer: "English (US) · Privacy", label parodi, dan "fesbuk © 2015".
 - Tidak diadopsi dari ref-5 karena tidak ada fiturnya atau akan berupa tautan mati: tombol emoji di komentar, "Group conversations" dan "More friends" di chat, baris cerita "X commented on this", tautan Terms/Cookies/Advertising.

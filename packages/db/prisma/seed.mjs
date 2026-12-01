@@ -6,7 +6,7 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 const demoPasswordHash =
-  '$argon2id$v=19$m=65536,t=3,p=4$qbLW7vgZD4VFM2ttdiKLeQ$jnhFgQUHsG84bxHhW+R0zthz/2/3fH4xFQdDGaCYQ+Y'
+  '$argon2id$v=19$m=65536,t=3,p=4$s3CoR8CXLGDWhJt4vcp8NQ$VdfFqa6vc/rRn+fX8gylMS9MstConaTkkjfA5k7cDYU'
 
 const people = [
   ['alice', 'Alice Chen'],
@@ -39,11 +39,11 @@ const people = [
   ['ben', 'Ben Carter'],
   ['cleo', 'Cleo Vance'],
   ['dino', 'Dino Fiore'],
-].map(([username, displayName]) => ({ username, displayName, email: `${username}@retrobook.demo` }))
+].map(([username, displayName]) => ({ username, displayName, email: `${username}@fesbuk.demo` }))
 const admin = {
   username: 'admin',
   displayName: 'Site Admin',
-  email: 'admin@retrobook.demo',
+  email: 'admin@fesbuk.demo',
   role: 'ADMIN',
 }
 
@@ -329,7 +329,7 @@ async function seed() {
     `Seeded ${summary.users} users (incl. admin), ${summary.friendships} friendships, ${summary.posts} posts, ~600 comments, ${summary.likes} likes, ${summary.messages} messages, 10 reports, 2 settings, ${blockedWords.length} blocked words.`,
   )
   console.info(
-    'Demo password for all accounts: retrobook-demo (admin login: admin / retrobook-demo)',
+    'Demo password for all accounts: fesbuk-demo (admin login: admin / fesbuk-demo)',
   )
 }
 

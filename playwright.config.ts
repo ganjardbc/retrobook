@@ -21,21 +21,21 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'pnpm --filter @retrobook/api dev',
+      command: 'pnpm --filter @fesbuk/api dev',
       url: `http://127.0.0.1:${apiPort}/api/health`,
       env: { RATE_LIMIT_DISABLED: 'true', BOTS_DISABLED: 'true', API_PORT: apiPort },
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: `pnpm --filter @retrobook/web dev --host 127.0.0.1 --port ${webPort} --strictPort`,
+      command: `pnpm --filter @fesbuk/web dev --host 127.0.0.1 --port ${webPort} --strictPort`,
       url: `http://127.0.0.1:${webPort}`,
       env: { API_PORT: apiPort },
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: `pnpm --filter @retrobook/admin dev --host 127.0.0.1 --port ${adminPort} --strictPort`,
+      command: `pnpm --filter @fesbuk/admin dev --host 127.0.0.1 --port ${adminPort} --strictPort`,
       url: `http://127.0.0.1:${adminPort}`,
       env: { API_PORT: apiPort },
       reuseExistingServer: false,

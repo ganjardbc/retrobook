@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { PRIVACIES } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import { PRIVACIES } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'

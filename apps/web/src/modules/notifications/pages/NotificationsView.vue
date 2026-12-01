@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { AppNotification } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { AppNotification } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import Avatar from '@/components/Avatar.vue'

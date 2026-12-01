@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { t, type MessageKey } from '@retrobook/shared/i18n'
+import { t, type MessageKey } from '@fesbuk/shared/i18n'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import { useAdminAuthStore } from '@/modules/auth/stores'
@@ -69,7 +69,7 @@ async function logout() {
   <div class="admin-shell">
     <aside class="sidebar" :class="{ 'sidebar--open': mobileNavOpen }">
       <RouterLink class="brand-lockup sidebar-brand" to="/"
-        ><span class="brand-mark">r</span><span>retrobook <small>ADMIN</small></span></RouterLink
+        ><span class="brand-mark">f</span><span>fesbuk <small>ADMIN</small></span></RouterLink
       >
       <nav class="side-nav" :aria-label="t('admin.nav.aria')">
         <section v-for="group in groups" :key="group.label" class="nav-group">
@@ -138,7 +138,7 @@ async function logout() {
       </header>
       <main class="page-content"><RouterView /></main>
       <footer class="admin-footer">
-        <span>RETROBOOK ADMIN</span><span>{{ t('admin.layout.tagline') }}</span>
+        <span>FESBUK ADMIN</span><span>{{ t('admin.layout.tagline') }}</span>
       </footer>
     </section>
   </div>

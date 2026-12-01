@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { UserSummary } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { UserSummary } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onBeforeUnmount, ref, watch } from 'vue'
 import Avatar from '@/components/Avatar.vue'
 import { friendsApi } from '@/modules/friends/services/api'

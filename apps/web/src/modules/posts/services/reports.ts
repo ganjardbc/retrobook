@@ -1,4 +1,4 @@
-import type { ReportReason, ReportReceipt, ReportTargetType } from '@retrobook/shared'
+import type { ReportReason, ReportReceipt, ReportTargetType } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export const reportsApi = {

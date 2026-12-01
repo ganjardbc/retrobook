@@ -1,4 +1,4 @@
-import type { Post, Profile } from '@retrobook/shared'
+import type { Post, Profile } from '@fesbuk/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'

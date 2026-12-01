@@ -1,5 +1,5 @@
 {
-  "name": "@retrobook/api",
+  "name": "@fesbuk/api",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -19,7 +19,7 @@
     "@nestjs/platform-socket.io": "^11",
     "@nestjs/websockets": "^11",
     "@prisma/client": "^6.19",
-    "@retrobook/shared": "workspace:^",
+    "@fesbuk/shared": "workspace:^",
     "argon2": "^0.45.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",

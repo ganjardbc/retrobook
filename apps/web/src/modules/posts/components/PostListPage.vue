@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Paged, Post } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { Paged, Post } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Button from '@/components/Button.vue'
 import EmptyState from '@/components/EmptyState.vue'

@@ -5,7 +5,7 @@ import type {
   FriendshipResult,
   Paged,
   UserSummary,
-} from '@retrobook/shared'
+} from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 const qs = (cursor?: string | null, extra = '') =>

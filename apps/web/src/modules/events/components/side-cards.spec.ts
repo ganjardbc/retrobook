@@ -1,4 +1,4 @@
-import type { GroupSummary } from '@retrobook/shared'
+import type { GroupSummary } from '@fesbuk/shared'
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'

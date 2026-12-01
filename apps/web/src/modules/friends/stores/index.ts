@@ -1,4 +1,4 @@
-import type { FriendRequest, UserSummary } from '@retrobook/shared'
+import type { FriendRequest, UserSummary } from '@fesbuk/shared'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { friendsApi } from '@/modules/friends/services/api'

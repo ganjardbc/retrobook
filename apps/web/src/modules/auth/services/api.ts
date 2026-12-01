@@ -1,4 +1,4 @@
-import type { AuthSession } from '@retrobook/shared'
+import type { AuthSession } from '@fesbuk/shared'
 import { request } from '@/plugins/http'
 
 export type RegisterInput = {

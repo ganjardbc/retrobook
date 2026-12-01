@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { TrendingTag } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { TrendingTag } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { searchApi } from '@/modules/search/services/api'

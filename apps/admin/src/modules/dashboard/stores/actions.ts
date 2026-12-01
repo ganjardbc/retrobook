@@ -1,6 +1,6 @@
 import { dashboardApi } from '@/modules/dashboard/services/api'
 import type { DashboardStats } from '@/modules/dashboard/services/types'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 type DashboardStoreContext = {
   loading: boolean

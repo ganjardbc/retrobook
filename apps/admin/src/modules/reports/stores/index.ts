@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { adminReportsApi } from '@/modules/reports/services/api'
 import type { AdminReport, ReportAction, ReportStatus } from '@/modules/reports/services/types'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 export const useReportsStore = defineStore('admin-reports', {
   state: () => ({

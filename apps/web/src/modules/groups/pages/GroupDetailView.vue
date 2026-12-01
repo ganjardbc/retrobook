@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { GroupSummary, Post } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { GroupSummary, Post } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import Avatar from '@/components/Avatar.vue'

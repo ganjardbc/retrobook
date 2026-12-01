@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { en } from '../../../../packages/shared/i18n/en'
 import { id } from '../../../../packages/shared/i18n/id'
-import { getLocale, intlLocale, setLocale, t } from '@retrobook/shared/i18n'
+import { getLocale, intlLocale, setLocale, t } from '@fesbuk/shared/i18n'
 
 describe('i18n', () => {
   it('Inggris bawaan; id punya kunci yang sama dengan en dan tidak ada nilai kosong', () => {

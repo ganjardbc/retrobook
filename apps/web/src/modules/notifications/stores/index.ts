@@ -1,4 +1,4 @@
-import type { AppNotification } from '@retrobook/shared'
+import type { AppNotification } from '@fesbuk/shared'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { getSocket } from '@/plugins/realtime'

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Prisma } from '@prisma/client'
-import type { GroupSummary } from '@retrobook/shared'
+import type { GroupSummary } from '@fesbuk/shared'
 import { AppException } from '../../common/app-exception'
 import { PrismaService } from '../../prisma/prisma.service'
 import { PostsService } from '../posts/posts.service'

@@ -4,7 +4,7 @@ import {
   SubscribeMessage,
   WebSocketGateway,
 } from '@nestjs/websockets'
-import type { ChatMessage } from '@retrobook/shared'
+import type { ChatMessage } from '@fesbuk/shared'
 import type { Socket } from 'socket.io'
 import { AppException } from '../../common/app-exception'
 import { MESSAGE_PER_USER, RateLimiter } from '../../common/rate-limit'

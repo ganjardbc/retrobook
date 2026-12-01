@@ -5,8 +5,8 @@ import {
   type Post,
   type PostFeeling,
   type Privacy,
-} from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+} from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'

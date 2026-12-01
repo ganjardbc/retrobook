@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { UserSummary } from '@retrobook/shared'
-import { t } from '@retrobook/shared/i18n'
+import type { UserSummary } from '@fesbuk/shared'
+import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

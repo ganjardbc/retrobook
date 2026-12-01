@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { intlLocale } from '@retrobook/shared/i18n'
+import { intlLocale } from '@fesbuk/shared/i18n'
 import { computed } from 'vue'
 
 const props = defineProps<{ iso: string }>()

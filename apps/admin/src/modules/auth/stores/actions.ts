@@ -5,7 +5,7 @@ import {
   type Admin,
   type AdminSession,
 } from '@/modules/auth/services/api'
-import { t } from '@retrobook/shared/i18n'
+import { t } from '@fesbuk/shared/i18n'
 
 type AuthStoreContext = {
   user: Admin | null
