@@ -344,9 +344,13 @@ async function submitSignup() {
   list-style: none;
 }
 .feature {
+  min-width: 0;
   display: flex;
   align-items: flex-start;
   gap: 14px;
+}
+.feature > div {
+  min-width: 0;
 }
 .feature__icon {
   flex: none;
@@ -459,6 +463,24 @@ async function submitSignup() {
   color: var(--login-muted);
   font-size: 12px;
   line-height: 1.45;
+}
+@media (max-width: 960px) {
+  .main {
+    padding: 40px var(--auth-gutter) 52px;
+  }
+  .main__cols {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: 36px;
+  }
+  .tagline p {
+    font-size: 18px;
+  }
+  .features {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 24px;
+  }
 }
 @media (max-width: 760px) {
   .bar {
