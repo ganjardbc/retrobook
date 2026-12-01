@@ -11,7 +11,8 @@
     "migrate": "dotenv -e ../../.env -- prisma migrate dev",
     "migrate:deploy": "dotenv -e ../../.env -- prisma migrate deploy",
     "migrate:test": "dotenv -e ../../.env -- sh -c 'DATABASE_URL=$TEST_DATABASE_URL prisma migrate deploy'",
-    "seed": "dotenv -e ../../.env -- prisma db seed"
+    "seed": "dotenv -e ../../.env -- prisma db seed",
+    "seed:prod": "dotenv -e ../../.env -- node prisma/seed-prod.mjs"
   },
   "devDependencies": {
     "dotenv-cli": "^11.1.0",
