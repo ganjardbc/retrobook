@@ -105,12 +105,12 @@ describe('AppLayout', () => {
     expect(w.find('.layout__left--open').exists()).toBe(true)
     expect(w.find('.layout__drawer-title').text()).toBe('Menu')
     expect(w.find('.layout__drawer-widgets').exists()).toBe(true)
-    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
     expect(toggle().attributes('aria-expanded')).toBe('true')
 
     await w.find('.layout__drawer-close').trigger('click')
     expect(w.find('.layout__left--open').exists()).toBe(false)
-    expect(document.body.style.overflow).toBe('')
+    expect(document.documentElement.style.overflow).toBe('')
     vi.unstubAllGlobals()
   })
 

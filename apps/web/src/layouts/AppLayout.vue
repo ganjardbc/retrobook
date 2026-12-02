@@ -55,9 +55,7 @@ watch(narrow, (isNarrow) => {
   if (!isNarrow) menuOpen.value = false
 })
 function setScrollLock(locked: boolean) {
-  const value = locked ? 'hidden' : ''
-  document.documentElement.style.overflow = value
-  document.body.style.overflow = value
+  document.documentElement.style.overflow = locked ? 'hidden' : ''
 }
 
 watch(menuOpen, (open) => {
@@ -259,10 +257,10 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     position: fixed;
-    top: var(--h-navbar);
+    top: 0;
     bottom: 0;
     left: 0;
-    z-index: 9;
+    z-index: 30;
     align-self: stretch;
     width: min(280px, 85vw);
     box-sizing: border-box;
@@ -353,9 +351,10 @@ onBeforeUnmount(() => {
   .layout__backdrop {
     display: block;
     position: fixed;
-    inset: var(--h-navbar) 0 0;
-    z-index: 8;
+    inset: 0;
+    z-index: 29;
     background: rgba(0, 0, 0, 0.35);
+    touch-action: none;
   }
 }
 @media (max-width: 640px) {
