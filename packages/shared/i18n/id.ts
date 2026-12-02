@@ -170,7 +170,7 @@ export const id: Record<keyof typeof en, string> = {
   'notifications.markAll': 'Tandai semua sudah dibaca',
   'notifications.more': 'Lihat yang lebih lama',
   'jewel.seeAll': 'Lihat Semua',
-  'postDetail.title': 'Post',
+  'postDetail.title': 'Detail Postingan',
   'postDetail.notFound': 'Post ini tidak tersedia.',
   'postDetail.deleteError': 'Tidak dapat menghapus post ini. Silakan coba lagi.',
   'postDetail.related': 'Post lainnya',

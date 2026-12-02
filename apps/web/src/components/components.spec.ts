@@ -89,21 +89,24 @@ describe('AppLayout', () => {
       removeEventListener() {},
     }))
 
-  it('ponsel: tombol menu di bar tab membuka laci, berubah jadi tutup, dan menutupnya lagi', async () => {
+  it('ponsel: header 2 baris (logo+search+menu, tab profil) dan drawer menu kanan dengan tombol tutup', async () => {
     asPhone(true)
     const router = makeRouter()
     await router.push('/')
     const w = mount(AppLayout, { global: { plugins: [router] } })
     await flushPromises()
     const toggle = () => w.find('button[aria-controls="left-menu"]')
+    expect(w.find('.navbar__top .search').exists()).toBe(true)
+    expect(w.find('.navbar__tabs a.navbar__tab[href="/budi"]').exists()).toBe(true)
     expect(w.find('.layout__left--open').exists()).toBe(false)
     expect(toggle().attributes('aria-expanded')).toBe('false')
 
     await toggle().trigger('click')
     expect(w.find('.layout__left--open').exists()).toBe(true)
+    expect(w.find('.layout__drawer-title').text()).toBe('Menu')
     expect(toggle().attributes('aria-expanded')).toBe('true')
 
-    await toggle().trigger('click')
+    await w.find('.layout__drawer-close').trigger('click')
     expect(w.find('.layout__left--open').exists()).toBe(false)
     vi.unstubAllGlobals()
   })

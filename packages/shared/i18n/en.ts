@@ -169,7 +169,7 @@ export const en = {
   'notifications.markAll': 'Mark all as read',
   'notifications.more': 'See older',
   'jewel.seeAll': 'See All',
-  'postDetail.title': 'Post',
+  'postDetail.title': 'Detail Posts',
   'postDetail.notFound': 'This post is not available.',
   'postDetail.related': 'More posts',
   'postDetail.deleteError': 'Could not delete this post. Please try again.',

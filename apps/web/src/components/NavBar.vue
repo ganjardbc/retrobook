@@ -22,26 +22,39 @@ const mobile = useMobile()
 <template>
   <header class="navbar" :class="{ 'navbar--drawer': drawer, 'navbar--joined': joined }">
     <nav class="navbar__inner" :aria-label="t('nav.main')">
-      <!-- Ponsel (gaya 2015): enam ikon dibagi rata selebar bar; tab aktif bergaris bawah putih. -->
-      <template v-if="mobile && auth.user">
-        <RouterLink
-          class="navbar__tab"
-          to="/"
-          exact-active-class="navbar__tab--current"
-          :aria-label="t('menu.newsFeed')"
-        >
-          <Icon icon="mdi:newspaper-variant-outline" aria-hidden="true" />
-        </RouterLink>
-        <FriendRequestsJewel />
-        <MessagesJewel />
-        <NotificationsJewel />
-        <MenuToggle
-          class="navbar__tab"
-          :class="{ 'navbar__tab--current': menuOpen }"
-          :open="menuOpen"
-          @click="$emit('toggle-menu')"
-        />
-      </template>
+      <!-- Ponsel (2 baris): baris 1 logo + search + menu; baris 2 tab ikon (feed, friends, messages, notif, profile). -->
+      <div v-if="mobile && auth.user" class="navbar__mobile">
+        <div class="navbar__top">
+          <RouterLink class="navbar__brand" to="/"><WordMark variant="mark" /></RouterLink>
+          <SearchBox />
+          <MenuToggle
+            class="navbar__mobile-menu"
+            :open="menuOpen"
+            @click="$emit('toggle-menu')"
+          />
+        </div>
+        <div class="navbar__tabs">
+          <RouterLink
+            class="navbar__tab"
+            to="/"
+            exact-active-class="navbar__tab--current"
+            :aria-label="t('menu.newsFeed')"
+          >
+            <Icon icon="mdi:newspaper-variant-outline" aria-hidden="true" />
+          </RouterLink>
+          <FriendRequestsJewel />
+          <MessagesJewel />
+          <NotificationsJewel />
+          <RouterLink
+            class="navbar__tab"
+            :to="`/${auth.user.username}`"
+            exact-active-class="navbar__tab--current"
+            :aria-label="auth.user.displayName"
+          >
+            <Icon icon="mdi:account-circle-outline" aria-hidden="true" />
+          </RouterLink>
+        </div>
+      </div>
       <template v-else>
         <!-- Hanya halaman tanpa kolom menu kiri (profil, messages) yang butuh hamburger di tablet. -->
         <MenuToggle
@@ -164,15 +177,57 @@ const mobile = useMobile()
     line-height: 1;
   }
 }
-/* Ponsel: bar tab ikon rata. Ikon feed, tiga jewel (langsung membuka halamannya), dan menu masing-masing
-   mengisi seperlima lebar; tab aktif diberi garis bawah putih. */
+/* Ponsel: header 2 baris (baris 1: logo + search + menu; baris 2: tab ikon rata). */
 @media (max-width: 640px) {
+  .navbar {
+    height: auto;
+  }
   .navbar__inner {
+    height: auto;
     gap: 0;
     padding: 0;
   }
-  .navbar__inner > .navbar__tab,
-  .navbar__inner > .jewel {
+  .navbar__mobile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .navbar__top {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    height: var(--h-navbar);
+    padding: 0 var(--sp-3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .navbar__top :deep(.search) {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+  .navbar__mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 26.4px;
+    height: 26.4px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--c-text-on-brand);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .navbar__tabs {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 42px;
+  }
+  .navbar__tabs > .navbar__tab,
+  .navbar__tabs > .jewel {
     display: flex;
     flex: 1 1 0;
     align-items: center;
@@ -193,10 +248,10 @@ const mobile = useMobile()
     color: var(--c-text-on-brand);
   }
   .navbar__tab--current,
-  .navbar__inner :deep(.jewel__btn--current) {
+  .navbar__tabs :deep(.jewel__btn--current) {
     box-shadow: inset 0 -3px 0 var(--c-text-on-brand);
   }
-  .navbar__inner :deep(.jewel__btn) {
+  .navbar__tabs :deep(.jewel__btn) {
     justify-content: center;
     width: 100%; /* selebar sel, seperti tab lain: garis bawah tab aktif sama panjang */
     height: 100%;
@@ -204,12 +259,12 @@ const mobile = useMobile()
     color: rgba(255, 255, 255, 0.72);
     font-size: 24px;
   }
-  .navbar__inner :deep(.jewel__btn:hover),
-  .navbar__inner :deep(.jewel__btn--on),
-  .navbar__inner :deep(.jewel__btn--current) {
+  .navbar__tabs :deep(.jewel__btn:hover),
+  .navbar__tabs :deep(.jewel__btn--on),
+  .navbar__tabs :deep(.jewel__btn--current) {
     color: var(--c-text-on-brand);
   }
-  .navbar__inner :deep(.jewel__badge) {
+  .navbar__tabs :deep(.jewel__badge) {
     top: 4px;
     right: auto;
     left: calc(50% + 2px); /* di pojok kanan atas ikon */

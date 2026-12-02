@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { t } from '@fesbuk/shared/i18n'
+import { Icon } from '@iconify/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch, type ComponentPublicInstance } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
-import { NARROW_QUERY, useMediaQuery, useMobile } from '@/composables/mobile'
-import SearchBox from '@/modules/search/components/SearchBox.vue'
+import { NARROW_QUERY, useMediaQuery } from '@/composables/mobile'
 import EventsTodayCard from '@/modules/events/components/EventsTodayCard.vue'
 import SuggestedGroupsCard from '@/modules/groups/components/SuggestedGroupsCard.vue'
 import BirthdaysCard from '@/modules/friends/components/BirthdaysCard.vue'
@@ -22,11 +22,8 @@ import NavBar from '@/components/NavBar.vue'
 const router = useRouter()
 const route = useRoute()
 const menuOpen = ref(false)
-const mobile = useMobile()
 const isProfile = computed(() => route.meta.layout === 'profile')
 const isMessages = computed(() => route.name === 'messages')
-// Ponsel: kotak cari di pita bawah navbar (Messages punya pencarian sendiri).
-const showSearchBand = computed(() => mobile.value && !isMessages.value)
 // Halaman form dan pengaturan: kolom kanan hanya berisi footer, tanpa kartu yang mengalihkan perhatian.
 const isFocus = computed(() => route.meta.focus === true)
 
@@ -70,11 +67,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     <NavBar
       :menu-open="menuOpen"
       :drawer="isProfile || isMessages"
-      :joined="showSearchBand"
       @toggle-menu="menuOpen = !menuOpen"
     />
-    <!-- Ponsel: kotak cari tetap tampil di bawah header (ikut bergulir). Messages punya pencarian sendiri. -->
-    <div v-if="showSearchBand" class="layout__search"><SearchBox /></div>
     <div class="layout__body">
       <div class="layout__cols">
         <div
@@ -91,6 +85,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           class="layout__left"
           :class="{ 'layout__left--open': menuOpen }"
         >
+          <div v-if="menuOpen" class="layout__drawer-head">
+            <span class="layout__drawer-title">{{ t('nav.menu') }}</span>
+            <button
+              type="button"
+              class="layout__drawer-close"
+              :aria-label="t('lightbox.close')"
+              @click="menuOpen = false"
+            >
+              <Icon icon="mdi:close" aria-hidden="true" />
+            </button>
+          </div>
           <LeftMenu />
           <!-- Daftar teman hanya dirender di satu tempat: di laci saat sempit, selain itu sebagai strip kanan. -->
           <ChatSidebar v-if="narrow && menuOpen" inline @picked="menuOpen = false" />
@@ -175,30 +180,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     display: none;
   }
 }
-/* Ponsel: baris kotak cari di bawah navbar, dalam alur halaman (bukan overlay). */
-.layout__search {
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--c-brand); /* sama dengan header */
-  border-bottom: 1px solid var(--c-brand-edge);
+.layout__drawer-head {
+  display: none;
 }
-.layout__search :deep(.search) {
-  flex: none;
-  width: 100%;
-  max-width: none;
-}
-/* Laci menu: menu kiri yang dibuka lewat tombol hamburger menjadi panel tetap (fixed) di bawah navbar,
-   tidak ikut alur grid, jadi konten tidak menimpanya. Tombol hamburger hanya ada di ≤640 px, dan di
-   ≤900 px pada profil dan messages (halaman yang tidak punya kolom menu kiri); kelas `--open` hanya
-   muncul lewat tombol itu, jadi aturan ini aman dipasang sampai 900 px. */
+/* Laci menu: menu kiri yang dibuka lewat tombol hamburger menjadi panel tetap (fixed). */
 .layout__backdrop {
   display: none;
 }
 @media (max-width: 900px) {
-  /* `.layout` menaikkan spesifisitas supaya laci juga menang atas `.layout--profile .layout__left`. */
   .layout .layout__left--open {
-    /* Satu area gulir: profil menempel di atas, kotak cari chat menempel di bawah, isi di antaranya
-       (menu dan daftar teman) menggulir bersama. Menu dan chat memakai `display: contents` supaya anak-anaknya
-       menjadi anak langsung laci dan `sticky` bekerja terhadap laci. */
     display: flex;
     flex-direction: column;
     position: fixed;
@@ -206,7 +196,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     bottom: 0;
     left: 0;
     z-index: 9;
-    align-self: stretch; /* tetap anak grid: tanpa ini `start` memendekkan laci */
+    align-self: stretch;
     width: min(280px, 85vw);
     padding: 0 var(--sp-2);
     overflow-y: auto;
@@ -218,15 +208,42 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   .layout__left--open > :deep(.menu) {
     display: contents;
   }
-  /* Profil menempel di atas laci (menutup isi yang menggulir di bawahnya). */
-  .layout__left--open :deep(.menu__me) {
+  .layout__drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 3;
     margin: 0 calc(-1 * var(--sp-2));
-    padding: var(--sp-3) var(--sp-3) var(--sp-2);
+    padding: var(--sp-3);
     background: var(--c-card);
-    box-shadow: 0 1px 0 var(--c-border-soft);
+    border-bottom: 1px solid var(--c-border-soft);
+  }
+  .layout__drawer-title {
+    font-size: var(--fs-title);
+    font-weight: 700;
+    color: var(--c-text);
+  }
+  .layout__drawer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--c-hover-bg);
+    color: var(--c-text);
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .layout__drawer-close:hover {
+    background: var(--c-border-soft);
+  }
+  .layout__left--open :deep(.menu__me) {
+    margin: var(--sp-2) 0 0;
+    padding: 0 0 var(--sp-2);
   }
   .layout__backdrop {
     display: block;
@@ -243,15 +260,28 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   .layout__left {
     display: none;
   }
-  /* Ponsel: laci selebar layar di bawah navbar (ikon menu ada di ujung kanan bar, jadi laci sisi kiri
-     dengan celah backdrop terasa janggal); tanpa backdrop dan bayangan, baris menu 40 px (cukup untuk jari, menyisakan ruang bagi daftar chat). */
+  /* Ponsel: drawer modern di sisi kanan penuh tinggi layar, dengan header judul Menu + tombol tutup. */
   .layout .layout__left--open {
-    width: 100%;
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    z-index: 30;
+    width: min(320px, 86vw);
+    padding: 0 var(--sp-3);
     border-right: 0;
-    box-shadow: none;
+    border-left: var(--card-border);
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
+  }
+  .layout__drawer-head {
+    margin: 0 calc(-1 * var(--sp-3));
   }
   .layout__backdrop {
-    display: none;
+    display: block;
+    inset: 0;
+    z-index: 29;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
   }
   .layout__left--open > :deep(.menu .menu__row) {
     min-height: 40px;

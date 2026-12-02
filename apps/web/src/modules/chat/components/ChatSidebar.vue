@@ -140,6 +140,11 @@ import { formatShortAgo } from '@/helpers/time'
     padding-inline: var(--sp-2);
   }
 }
+@media (max-width: 640px) {
+  .layout__left--open .chat--inline .chat__search {
+    margin: auto calc(-1 * var(--sp-3)) 0;
+  }
+}
 .chat__heading {
   margin: 0;
   padding: var(--sp-2) var(--sp-2) var(--sp-1);

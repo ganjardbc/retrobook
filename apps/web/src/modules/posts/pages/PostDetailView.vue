@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Post } from '@fesbuk/shared'
 import { t } from '@fesbuk/shared/i18n'
+import { Icon } from '@iconify/vue'
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Button from '@/components/Button.vue'
@@ -62,10 +63,26 @@ const onLike = async (list: typeof main, id: string) => {
   likeFailed.value = !(await list.toggleLike(id))
 }
 const onUpdated = (list: typeof main, post: Post) => list.replace(post)
+
+function goBack() {
+  if (window.history.state?.back) router.back()
+  else void router.push('/')
+}
 </script>
 
 <template>
   <div class="post-detail">
+    <header class="post-detail__head">
+      <button
+        class="post-detail__back"
+        type="button"
+        :aria-label="t('messages.exit')"
+        @click="goBack"
+      >
+        <Icon icon="mdi:arrow-left" aria-hidden="true" />
+      </button>
+      <h1 class="post-detail__title">{{ t('postDetail.title') }}</h1>
+    </header>
     <LoadingRows v-if="loading" />
     <EmptyState
       v-else-if="missing && loadFailed"
@@ -115,6 +132,37 @@ const onUpdated = (list: typeof main, post: Post) => list.replace(post)
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+}
+.post-detail__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-card);
+  border: var(--card-border);
+  border-radius: var(--radius);
+}
+.post-detail__back {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--c-text);
+  font-size: var(--fs-title);
+  cursor: pointer;
+}
+.post-detail__back:hover {
+  background: var(--c-hover-bg);
+}
+.post-detail__title {
+  margin: 0;
+  color: var(--c-text);
+  font-size: var(--fs-title);
+  line-height: 1.2;
 }
 .post-detail__note {
   margin: 0;
