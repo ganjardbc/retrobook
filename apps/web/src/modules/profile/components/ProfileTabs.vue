@@ -52,7 +52,6 @@ defineProps<{ profile: Profile }>()
 @media (max-width: 640px) {
   .tabs {
     padding-left: 0;
-    margin-top: var(--sp-5);
     overflow-x: auto;
   }
 }

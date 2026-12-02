@@ -293,4 +293,16 @@ describe('ProfileView', () => {
     const { w } = await mountAt('/siti')
     expect(w.text()).toContain('No posts to show.')
   })
+
+  it('sidebar sticky hanya tampil di tab timeline, tidak di tab lain', async () => {
+    vi.spyOn(usersApi, 'profile').mockResolvedValue(profile({ currentCity: 'Bandung' }))
+    const { w, router } = await mountAt('/siti')
+    expect(w.find('aside.profile__info').exists()).toBe(true)
+    expect(w.find('.profile__body--with-sidebar').exists()).toBe(true)
+
+    await router.push('/siti/about')
+    await flushPromises()
+    expect(w.find('aside.profile__info').exists()).toBe(false)
+    expect(w.find('.profile__body--with-sidebar').exists()).toBe(false)
+  })
 })

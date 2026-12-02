@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '@fesbuk/shared/i18n'
-import { onBeforeUnmount, watch, type ComponentPublicInstance } from 'vue'
+import { computed, onBeforeUnmount, watch, type ComponentPublicInstance } from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import Button from '@/components/Button.vue'
 import { belowNavbar, stickyBottom } from '@/helpers/stickyBottom'
@@ -15,6 +15,7 @@ import { useProfileStore } from '@/modules/profile/stores'
 
 const route = useRoute()
 const store = useProfileStore()
+const isTimeline = computed(() => route.name === 'profile')
 
 function retry() {
   const name = String(route.params.username)
@@ -55,10 +56,9 @@ watch(
     <template v-else-if="store.profile">
       <ProfileHeader :profile="store.profile" class="profile__header" />
       <ProfileTabs :profile="store.profile" />
-      <div class="profile__body">
-        <aside :ref="sticky" class="profile__info">
-          <!-- Tab About sudah menampilkan info yang sama; kartu ini untuk tab lain. -->
-          <InfoCards v-if="route.name !== 'profile-about'" :profile="store.profile" />
+      <div class="profile__body" :class="{ 'profile__body--with-sidebar': isTimeline }">
+        <aside v-if="isTimeline" :ref="sticky" class="profile__info">
+          <InfoCards :profile="store.profile" />
           <FriendsGrid :profile="store.profile" :friends="store.friends.items" />
           <ProfilePhotoPreview />
           <LifeEvents />
@@ -93,9 +93,12 @@ watch(
 }
 .profile__body {
   display: grid;
-  grid-template-columns: calc(var(--w-timeline) - var(--w-feed) - var(--sp-4)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-4);
   margin-top: var(--sp-3);
+}
+.profile__body--with-sidebar {
+  grid-template-columns: calc(var(--w-timeline) - var(--w-feed) - var(--sp-4)) minmax(0, 1fr);
 }
 .profile__info {
   display: flex;
@@ -115,7 +118,7 @@ watch(
   }
 }
 @media (max-width: 900px) {
-  .profile__body {
+  .profile__body--with-sidebar {
     grid-template-columns: minmax(0, 1fr);
   }
 }
