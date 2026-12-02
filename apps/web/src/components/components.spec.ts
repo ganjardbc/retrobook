@@ -104,6 +104,7 @@ describe('AppLayout', () => {
     await toggle().trigger('click')
     expect(w.find('.layout__left--open').exists()).toBe(true)
     expect(w.find('.layout__drawer-title').text()).toBe('Menu')
+    expect(w.find('.layout__drawer-widgets').exists()).toBe(true)
     expect(toggle().attributes('aria-expanded')).toBe('true')
 
     await w.find('.layout__drawer-close').trigger('click')

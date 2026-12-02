@@ -119,8 +119,8 @@ import { formatShortAgo } from '@/helpers/time'
     display: contents;
   }
   .layout__left--open .chat--inline .chat__heading {
-    margin-top: var(--sp-2);
-    padding-top: var(--sp-3);
+    margin: 0 0 var(--sp-1);
+    padding: var(--sp-3) var(--sp-2) 0;
     border-top: var(--card-border);
   }
   /* Daftar teman tidak menggulir sendiri; laci yang menggulir. */

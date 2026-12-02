@@ -19,7 +19,8 @@ import { RouterLink } from 'vue-router'
 
 <style scoped>
 .footer__links {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-1);
 }
 .footer {

@@ -3,7 +3,7 @@ import { t } from '@fesbuk/shared/i18n'
 import { Icon } from '@iconify/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch, type ComponentPublicInstance } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
-import { NARROW_QUERY, useMediaQuery } from '@/composables/mobile'
+import { NARROW_QUERY, useMediaQuery, useMobile } from '@/composables/mobile'
 import EventsTodayCard from '@/modules/events/components/EventsTodayCard.vue'
 import SuggestedGroupsCard from '@/modules/groups/components/SuggestedGroupsCard.vue'
 import BirthdaysCard from '@/modules/friends/components/BirthdaysCard.vue'
@@ -49,6 +49,8 @@ const onKey = (e: KeyboardEvent) => {
 }
 // Layar melebar melewati 900 px: tombol hamburger hilang, jadi laci yang masih terbuka ditutup.
 const narrow = useMediaQuery(NARROW_QUERY)
+const mobile = useMobile()
+const compactRight = useMediaQuery('(max-width: 1180px)')
 watch(narrow, (isNarrow) => {
   if (!isNarrow) menuOpen.value = false
 })
@@ -97,13 +99,32 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             </button>
           </div>
           <LeftMenu />
+          <div v-if="narrow && menuOpen" class="layout__drawer-widgets">
+            <TrendingCard />
+            <SuggestedGroupsCard v-if="route.name !== 'groups'" />
+            <PeopleYouMayKnow />
+          </div>
+          <div
+            v-else-if="compactRight && !mobile && !isProfile && !isMessages"
+            class="layout__drawer-widgets layout__left-widgets"
+          >
+            <template v-if="!isFocus">
+              <TrendingCard />
+              <SponsoredCard />
+              <EventsTodayCard />
+              <BirthdaysCard />
+              <SuggestedGroupsCard v-if="route.name !== 'groups'" />
+              <PeopleYouMayKnow />
+            </template>
+            <AppFooter class="layout__footer" />
+          </div>
           <!-- Daftar teman hanya dirender di satu tempat: di laci saat sempit, selain itu sebagai strip kanan. -->
           <ChatSidebar v-if="narrow && menuOpen" inline @picked="menuOpen = false" />
         </aside>
         <main id="main-content" class="layout__main" tabindex="-1"><RouterView /></main>
         <!-- Kartu di atas, info footer di dasar kolom. -->
         <!-- Profil: kolom kanan dikosongkan dulu (tanpa footer); lebar total tetap sama. -->
-        <aside v-if="!isProfile && !isMessages" :ref="sticky" class="layout__right">
+        <aside v-if="!compactRight && !isProfile && !isMessages" :ref="sticky" class="layout__right">
           <template v-if="!isFocus">
             <TrendingCard />
             <SponsoredCard />
@@ -171,8 +192,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   top: var(--sticky-top, calc(var(--h-navbar) + var(--sp-3)));
   align-self: start;
 }
-/* UX-11: satu breakpoint di sekitar 900 px menyembunyikan kolom kanan. */
-@media (max-width: 900px) {
+/* Sembunyikan kolom kanan di ≤1180 px agar tidak terjepit di tablet/iPad (901–1180 px) saat chat kanan aktif. */
+@media (max-width: 1180px) {
   .layout__cols {
     grid-template-columns: var(--w-left) minmax(0, 1fr);
   }
@@ -182,6 +203,39 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 }
 .layout__drawer-head {
   display: none;
+}
+.layout__drawer-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.layout__drawer-widgets :deep(.pcard) {
+  margin: 0;
+  padding: var(--sp-3) 0 var(--sp-2);
+  background: transparent;
+  border: 0;
+  border-top: var(--card-border);
+  border-radius: 0;
+}
+.layout__drawer-widgets :deep(.pcard__head) {
+  padding: 0 var(--sp-2) var(--sp-1);
+}
+.layout__drawer-widgets :deep(.pcard__title) {
+  color: var(--c-text-muted);
+  font-size: var(--fs-small);
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.layout__drawer-widgets :deep(.item) {
+  padding-inline: var(--sp-2);
+}
+.layout__left-widgets {
+  margin-top: var(--sp-2);
+}
+.layout__left-widgets :deep(.layout__footer) {
+  padding: var(--sp-3) var(--sp-2) var(--sp-2);
+  border-top: var(--card-border);
 }
 /* Laci menu: menu kiri yang dibuka lewat tombol hamburger menjadi panel tetap (fixed). */
 .layout__backdrop {
@@ -242,8 +296,43 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     background: var(--c-border-soft);
   }
   .layout__left--open :deep(.menu__me) {
-    margin: var(--sp-2) 0 0;
-    padding: 0 0 var(--sp-2);
+    margin: var(--sp-2) 0;
+    padding: 0 var(--sp-2) var(--sp-2);
+    border-bottom: var(--card-border);
+  }
+  .layout__left--open :deep(.menu__list) {
+    margin-bottom: var(--sp-2);
+  }
+  .layout__left--open :deep(.menu__section) {
+    margin: 0 0 var(--sp-1);
+    padding: var(--sp-3) var(--sp-2) 0;
+    border-top: var(--card-border);
+  }
+  .layout__drawer-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .layout__drawer-widgets :deep(.pcard) {
+    margin: 0;
+    padding: var(--sp-3) 0 var(--sp-2);
+    background: transparent;
+    border: 0;
+    border-top: var(--card-border);
+    border-radius: 0;
+  }
+  .layout__drawer-widgets :deep(.pcard__head) {
+    padding: 0 var(--sp-2) var(--sp-1);
+  }
+  .layout__drawer-widgets :deep(.pcard__title) {
+    color: var(--c-text-muted);
+    font-size: var(--fs-small);
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .layout__drawer-widgets :deep(.item) {
+    padding-inline: var(--sp-2);
   }
   .layout__backdrop {
     display: block;

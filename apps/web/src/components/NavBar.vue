@@ -48,7 +48,7 @@ const mobile = useMobile()
           <RouterLink
             class="navbar__tab"
             :to="`/${auth.user.username}`"
-            exact-active-class="navbar__tab--current"
+            active-class="navbar__tab--current"
             :aria-label="auth.user.displayName"
           >
             <Icon icon="mdi:account-circle-outline" aria-hidden="true" />
