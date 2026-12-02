@@ -54,10 +54,21 @@ const compactRight = useMediaQuery('(max-width: 1180px)')
 watch(narrow, (isNarrow) => {
   if (!isNarrow) menuOpen.value = false
 })
-watch(menuOpen, (open) =>
-  open ? window.addEventListener('keydown', onKey) : window.removeEventListener('keydown', onKey),
-)
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+function setScrollLock(locked: boolean) {
+  const value = locked ? 'hidden' : ''
+  document.documentElement.style.overflow = value
+  document.body.style.overflow = value
+}
+
+watch(menuOpen, (open) => {
+  if (open) window.addEventListener('keydown', onKey)
+  else window.removeEventListener('keydown', onKey)
+  setScrollLock(open)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  setScrollLock(false)
+})
 </script>
 
 <template>
@@ -376,6 +387,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     z-index: 29;
     background: rgba(15, 23, 42, 0.45);
     backdrop-filter: blur(2px);
+    touch-action: none;
   }
   .layout__left--open > :deep(.menu .menu__row) {
     min-height: 40px;
