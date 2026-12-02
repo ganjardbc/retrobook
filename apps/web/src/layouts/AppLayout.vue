@@ -208,6 +208,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   display: flex;
   flex-direction: column;
   gap: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 .layout__drawer-widgets :deep(.pcard) {
   margin: 0;
@@ -252,9 +254,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     z-index: 9;
     align-self: stretch;
     width: min(280px, 85vw);
+    box-sizing: border-box;
     padding: 0 var(--sp-2);
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
+    touch-action: pan-y;
     background: var(--c-card);
     border-right: var(--card-border);
     box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
